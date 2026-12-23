@@ -3,7 +3,7 @@
 /**
  * Plugin Name: JTL-Connector for WooCommerce [Camplorer]
  * Description: Connect your woocommerce-shop with JTL-Wawi, the free multichannel-erp for mail order business.
- * Version: 2.5.0.0
+ * Version: 2.5.1.0
  * Requires PHP: 8.3
  * Requires at least: 6.4
  * WC tested up to: 10.8.1

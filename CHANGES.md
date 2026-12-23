@@ -2,8 +2,8 @@
 
 Dieses Dokument beschreibt alle Anpassungen, die im Fork `Greenwoodruff/connector-woocommerce3` gegenüber dem Original-Connector vorgenommen wurden.
 
-**Basis:** JTL WooCommerce Connector Version 2.5.0
-**Fork-Version:** 2.5.0.0 (4. Stelle = Fork-Revision)
+**Basis:** JTL WooCommerce Connector Version 2.5.1
+**Fork-Version:** 2.5.1.0 (4. Stelle = Fork-Revision)
 **Fork erstellt:** Januar 2026
 **PHP-Version:** 8.3 (bewusste Abweichung von upstream, das ab 2.4.4 PHP 8.4 verlangt — siehe [PHP 8.3 statt 8.4](#php-83-statt-84-bewusste-abweichung-von-upstream))
 
@@ -280,6 +280,23 @@ Wichtige Versionen im Lock: `jtl/connector` 6.0.1 (verlangt PHP ≥ 8.3), `php-d
 - **Nicht getestet:** ein echter Abgleich mit der Wawi gegen den neuen Core 6. Die Unit-Tests decken den
   Request-Ablauf (Anmeldung, Session, RPC) nicht vollständig ab. Den ersten Abgleich nach dem Einspielen deshalb
   beobachten (Connector-Log, Wawi-Abgleichsprotokoll).
+
+### Upstream 2.5.1 (Dezember 2026)
+
+Merge des Upstream-Tags `2.5.1` auf Basis von 2.5.0.0 über den Branch `merge/upstream-2.5.1`.
+Fork-Version **2.5.1.0**. Reines Sicherheitsupdate.
+
+- **Sicherheit (CVE-2026-149603):** `symfony/http-foundation` 7.4.23 → **7.4.27**, neu dazu `symfony/polyfill-php83` 1.44.1.
+- Kein geänderter Connector-Code. Konflikte nur in `build-config.yaml`, `readme.txt` und `woo-jtl-connector.php`
+  (Version `2.5.1.0`, `Requires PHP` bleibt **8.3**, `Tested up to: 7.2` nur in der readme).
+- Upstream bringt jetzt eine eigene `AGENTS.md` mit, `CLAUDE.md` verweist darauf.
+
+#### Prüfung
+
+- PHPUnit: **280 Tests grün** unter PHP 8.5.3 und 8.4.29 (Live-Version). phpstan `[OK]`, phpcs ohne Befund (ohne CRLF-Regel).
+- `composer audit`: keine bekannten Lücken. Kein Paket verlangt PHP ≥ 8.4. Marker-Anzahl je Datei unverändert.
+- ZIP gegen 2.5.0.0 verglichen: nur `http-foundation`, `polyfill-php83`, Composer-Verzeichnis und Versionsdateien weichen ab.
+- PHP 8.3 prüft die GitHub-CI. **Nicht getestet:** ein echter Abgleich mit der Wawi gegen Core 6.
 
 ### Fork-Revision 2.4.4.01 (Oktober 2026)
 
